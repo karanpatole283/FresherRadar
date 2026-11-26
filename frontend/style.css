@@ -767,3 +767,49 @@ body { background: radial-gradient(ellipse at 82% 0%, rgba(112,111,238,.075), tr
 .job-grid {
   grid-auto-rows: 1fr;
 }
+
+/* Server wake-up message */
+.server-wakeup-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.server-wakeup-message[hidden] {
+  display: none;
+}
+
+.server-wakeup-message strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.server-wakeup-message p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.server-wakeup-dot {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: serverWakeupPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes serverWakeupPulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}

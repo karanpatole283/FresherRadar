@@ -306,9 +306,11 @@ function formatLastUpdated(isoDate) {
 }
 
 function isPostedInLast24Hours(job) {
-  return Date.now() - new Date(job.postedAt).getTime() < 24 * 3600 * 1000;
-}
+  const date = job.collectedAt || job.postedAt;
+  const age = Date.now() - new Date(date).getTime();
 
+  return age >= 0 && age < 24 * 3600 * 1000;
+}
 function isRemote(location) {
   return location.toLowerCase().startsWith("remote");
 }
@@ -1116,6 +1118,10 @@ function bindEvents() {
 }
 
 async function loadJobs() {
+    const wakeupMessageTimer = setTimeout(() => {
+    const message = $("serverWakeupMessage");
+    if (message) message.hidden = false;
+  }, 4000);
   showView("loading");
   renderInsightSkeletons();
   el.resultCount.textContent = "Loading jobs…";
@@ -1123,6 +1129,9 @@ async function loadJobs() {
 
   try {
     const data = await fetchJobs();
+    clearTimeout(wakeupMessageTimer);
+    const wakeupMessage = $("serverWakeupMessage");
+if (wakeupMessage) wakeupMessage.hidden = true;
     allJobs = data.jobs || [];
 
     renderLastUpdated(data.lastUpdated);
@@ -1136,6 +1145,9 @@ async function loadJobs() {
     showView("ready");
     refreshJobList();
   } catch (error) {
+    clearTimeout(wakeupMessageTimer);
+    const wakeupMessage = $("serverWakeupMessage");
+if (wakeupMessage) wakeupMessage.hidden = true;
     console.error("Failed to load jobs:", error);
     el.errorMessage.textContent = error.message || "Something went wrong while fetching job listings.";
     el.resultCount.textContent = "";
