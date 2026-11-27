@@ -23,7 +23,7 @@ public interface JobRepository extends JpaRepository<Job, Long>, JpaSpecificatio
 
     boolean existsByFingerprintAndStatusAndIdNot(String fingerprint, JobStatus status, Long id);
 
-    List<Job> findByStatusAndClassificationAttemptsLessThanOrderByIdAsc(JobStatus status, int maxAttempts, Pageable pageable);
+    List<Job> findByStatusAndClassificationAttemptsLessThanOrderByCollectedAtDesc(JobStatus status, int maxAttempts, Pageable pageable);
 
     long countByStatus(JobStatus status);
 

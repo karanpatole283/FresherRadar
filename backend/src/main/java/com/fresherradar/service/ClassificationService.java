@@ -57,7 +57,7 @@ public class ClassificationService {
             log.warn("LLM_API_KEY is not set: collected jobs stay PENDING and are not shown to users.");
             return new Summary(0, 0, 0, 0, 0, false);
         }
-        List<Job> pending = jobs.findByStatusAndClassificationAttemptsLessThanOrderByIdAsc(
+        List<Job> pending = jobs.findByStatusAndClassificationAttemptsLessThanOrderByCollectedAtDesc(
                 JobStatus.PENDING, MAX_ATTEMPTS, PageRequest.of(0, batchLimit));
 
         int active = 0, rejected = 0, duplicates = 0, failed = 0;
